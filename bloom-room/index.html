@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bloom Room — цветочная мастерская</title>
+<meta name="description" content="Авторские букеты с доставкой. Свежие цветы, сборка за 60 минут.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf6f2;--ink:#2b2523;--mute:#8a7f7a;--rose:#c9787a;--sage:#8fa58a;--line:#ece3dc;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.05}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border:0;border-radius:100px;padding:14px 26px;font:600 15px Manrope;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--rose)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(250,246,242,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-family:'Cormorant Garamond';font-size:30px;font-weight:600;letter-spacing:.5px}
+.logo i{color:var(--rose);font-style:italic}
+.menu{display:flex;gap:32px;font-size:15px;font-weight:500}
+.menu a:hover{color:var(--rose)}
+.cartbtn{position:relative;background:none;border:1px solid var(--ink);border-radius:100px;padding:10px 18px;font:600 14px Manrope;cursor:pointer}
+.cartbtn b{position:absolute;top:-6px;right:-6px;background:var(--rose);color:#fff;font-size:11px;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center}
+.burger{display:none;background:none;border:0;font-size:26px;cursor:pointer}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding:72px 24px 88px}
+.eyebrow{font-size:13px;letter-spacing:2.5px;text-transform:uppercase;color:var(--mute);font-weight:600}
+.hero h1{font-size:clamp(48px,6.4vw,88px);margin:18px 0 22px}
+.hero h1 em{color:var(--rose)}
+.hero p{font-size:18px;color:#5e5552;max-width:470px}
+.hero .cta{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+.hero .stats{display:flex;gap:40px;margin-top:48px}
+.stats b{font-family:'Cormorant Garamond';font-size:38px;display:block;line-height:1}
+.stats span{font-size:13px;color:var(--mute)}
+.heroart{position:relative;aspect-ratio:4/5;border-radius:240px 240px 24px 24px;overflow:hidden;background:#efe3da}
+.heroart svg{width:100%;height:100%}
+.tag{position:absolute;left:20px;bottom:24px;background:#fff;border-radius:18px;padding:16px 20px;box-shadow:0 20px 40px rgba(43,37,35,.1);font-size:14px}
+.tag b{display:block;font-size:16px}
+/* sections */
+section{padding:88px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+.head h2{font-size:clamp(38px,4.5vw,58px)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:100px;padding:9px 18px;font:500 14px Manrope;cursor:pointer}
+.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.card{background:var(--card);border-radius:22px;overflow:hidden;transition:.25s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 40px rgba(43,37,35,.08)}
+.card .pic{aspect-ratio:1/1.1;position:relative}
+.card .pic svg{width:100%;height:100%;display:block}
+.card .badge{position:absolute;top:14px;left:14px;background:#fff;border-radius:100px;padding:5px 12px;font-size:12px;font-weight:600}
+.card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:25px}
+.card .comp{font-size:13px;color:var(--mute);flex:1}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.card .price{font-weight:700;font-size:17px}
+.add{border:0;background:var(--bg);border-radius:100px;padding:10px 16px;font:600 13px Manrope;cursor:pointer}
+.add:hover{background:var(--rose);color:#fff}
+/* why */
+.why{background:#fff}
+.why .grid{grid-template-columns:repeat(4,1fr)}
+.why .item{padding:8px 0;border-top:1px solid var(--ink);padding-top:22px}
+.why .n{font-family:'Cormorant Garamond';font-size:20px;color:var(--rose)}
+.why h3{font-size:28px;margin:8px 0}
+.why p{font-size:15px;color:#5e5552}
+/* delivery */
+.deliv{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.zones{display:flex;flex-direction:column;gap:2px;border-radius:22px;overflow:hidden}
+.zones div{display:flex;justify-content:space-between;background:#fff;padding:20px 24px;font-size:16px}
+.zones b{font-weight:700}
+.steps{display:flex;flex-direction:column;gap:22px;margin-top:28px}
+.steps div{display:flex;gap:16px}
+.steps i{font-style:normal;flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;font-weight:700}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.rev{background:#fff;border-radius:22px;padding:28px}
+.rev p{font-family:'Cormorant Garamond';font-size:23px;line-height:1.3;font-style:italic}
+.rev span{display:block;margin-top:16px;font-size:14px;color:var(--mute)}
+.note{font-size:12px;color:var(--mute);margin-top:14px}
+/* footer */
+footer{background:var(--ink);color:#d9cfca;padding:72px 0 32px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+footer .logo{color:#fff}
+footer h4{color:#fff;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px}
+footer li{list-style:none;margin-bottom:10px;font-size:15px}
+footer a:hover{color:#fff}
+.copy{border-top:1px solid #4a4240;margin-top:48px;padding-top:24px;font-size:13px;display:flex;justify-content:space-between}
+/* cart drawer */
+.ov{position:fixed;inset:0;background:rgba(43,37,35,.4);opacity:0;pointer-events:none;transition:.3s;z-index:40}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--bg);z-index:50;transform:translateX(100%);transition:.35s;display:flex;flex-direction:column}
+.open .ov{opacity:1;pointer-events:auto}.open .drawer{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:24px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:32px}.x{background:none;border:0;font-size:28px;cursor:pointer}
+.items{flex:1;overflow:auto;padding:12px 24px}
+.it{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.it .mini{width:64px;height:64px;border-radius:14px;overflow:hidden;flex:none}
+.it .mini svg{width:100%;height:100%}
+.it .t{flex:1;font-size:14px}.it .t b{display:block;font-size:16px}
+.q{display:flex;align-items:center;gap:8px}.q button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer}
+form.order{padding:18px 24px 24px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+form.order input,form.order textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;font:15px Manrope}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin-bottom:4px}
+.empty{text-align:center;color:var(--mute);padding:60px 0}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:14px 22px;border-radius:100px;font-size:14px;transition:.3s;z-index:60;opacity:0}
+.toast.on{transform:translate(-50%,0);opacity:1}
+/* mobile */
+@media(max-width:960px){.grid,.why .grid{grid-template-columns:repeat(2,1fr)}.hero,.deliv{grid-template-columns:1fr}.revs{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}.tag{left:12px}}
+@media(max-width:720px){.menu{display:none;position:absolute;top:72px;left:0;right:0;background:var(--bg);flex-direction:column;padding:20px 24px;gap:18px;border-bottom:1px solid var(--line)}.menu.on{display:flex}.burger{display:block}.hero{padding:40px 24px 56px;gap:36px}.hero .stats{gap:26px}section{padding:60px 0}.grid{gap:14px}.card h3{font-size:21px}.card .body{padding:14px}.card .row{flex-direction:column;align-items:stretch;gap:8px}.why .grid{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr}.copy{flex-direction:column;gap:8px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+ <a class="logo" href="#">Bloom <i>Room</i></a>
+ <nav class="menu" id="menu"><a href="#catalog">Каталог</a><a href="#why">О нас</a><a href="#delivery">Доставка</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
+ <div style="display:flex;gap:10px;align-items:center"><button class="cartbtn" onclick="toggleCart(1)">Корзина <b id="cnt">0</b></button><button class="burger" onclick="menu.classList.toggle('on')">☰</button></div>
+</div></header>
+
+<main>
+<div class="wrap hero">
+ <div>
+  <div class="eyebrow">Цветочная мастерская</div>
+  <h1>Букеты, которые <em>говорят</em> за вас</h1>
+  <p>Собираем авторские букеты из свежих цветов и привозим за 60 минут. Фото готового букета пришлём до отправки.</p>
+  <div class="cta"><a class="btn" href="#catalog">Выбрать букет →</a><a class="btn ghost" href="https://wa.me/77000000000" target="_blank">Собрать свой</a></div>
+  <div class="stats"><div><b>60 мин</b><span>сборка и доставка</span></div><div><b>Фото</b><span>до отправки</span></div><div><b>24/7</b><span>приём заказов</span></div></div>
+ </div>
+ <div class="heroart" id="heroart"><div class="tag"><b>Открытка в подарок</b>подпишем от руки</div></div>
+</div>
+
+<section id="catalog"><div class="wrap">
+ <div class="head"><h2>Каталог</h2><div class="filters" id="filters"></div></div>
+ <div class="grid" id="grid"></div>
+</div></section>
+
+<section id="why" class="why"><div class="wrap">
+ <div class="head"><h2>Почему Bloom Room</h2></div>
+ <div class="grid">
+  <div class="item"><div class="n">01</div><h3>Свежие цветы</h3><p>Поставки несколько раз в неделю, храним в холодильной камере.</p></div>
+  <div class="item"><div class="n">02</div><h3>Фото перед отправкой</h3><p>Покажем готовый букет в WhatsApp, чтобы не было сюрпризов.</p></div>
+  <div class="item"><div class="n">03</div><h3>Авторская сборка</h3><p>Флорист соберёт под повод, бюджет и любимые цвета.</p></div>
+  <div class="item"><div class="n">04</div><h3>Точно ко времени</h3><p>Доставка в выбранный интервал или анонимно, если нужен сюрприз.</p></div>
+ </div>
+</div></section>
+
+<section id="delivery"><div class="wrap deliv">
+ <div>
+  <h2 style="font-size:clamp(38px,4.5vw,58px)">Доставка и оплата</h2>
+  <div class="steps">
+   <div><i>1</i><p><b>Выберите букет</b><br>в каталоге или опишите свой в WhatsApp</p></div>
+   <div><i>2</i><p><b>Оформите заказ</b><br>адрес, время и текст открытки</p></div>
+   <div><i>3</i><p><b>Оплатите</b><br>Kaspi-переводом, по ссылке или при самовывозе</p></div>
+  </div>
+ </div>
+ <div class="zones">
+  <div><span>Самовывоз из мастерской</span><b>бесплатно</b></div>
+  <div><span>В пределах центра</span><b>1 500 ₸</b></div>
+  <div><span>Остальные районы города</span><b>2 500 ₸</b></div>
+  <div><span>При заказе от 40 000 ₸</span><b>бесплатно</b></div>
+ </div>
+</div></section>
+
+<section id="reviews" class="why"><div class="wrap">
+ <div class="head"><h2>Отзывы</h2></div>
+ <div class="revs">
+  <div class="rev"><p>«Заказала маме на день рождения, прислали фото до отправки — букет даже лучше, чем на сайте.»</p><span>Айгерим</span></div>
+  <div class="rev"><p>«Нужно было срочно, привезли за час. Цветы стояли больше недели.»</p><span>Данияр</span></div>
+  <div class="rev"><p>«Нежная сборка, красивая упаковка без лишнего пластика. Теперь только сюда.»</p><span>Мария</span></div>
+ </div>
+ <div class="note">Демо: отзывы-примеры, заменим на реальные из 2ГИС и Instagram.</div>
+</div></section>
+</main>
+
+<footer id="contacts"><div class="wrap">
+ <div class="fgrid">
+  <div><a class="logo" href="#">Bloom <i style="color:var(--rose)">Room</i></a><p style="margin-top:14px;max-width:280px">Цветочная мастерская. Авторские букеты и композиции с доставкой.</p></div>
+  <div><h4>Меню</h4><ul><li><a href="#catalog">Каталог</a></li><li><a href="#delivery">Доставка</a></li><li><a href="#reviews">Отзывы</a></li></ul></div>
+  <div><h4>Контакты</h4><ul><li><a href="tel:+77000000000">+7 700 000 00 00</a></li><li><a href="https://wa.me/77000000000">WhatsApp</a></li><li>Instagram</li></ul></div>
+  <div><h4>Мастерская</h4><ul><li>Адрес уточняется</li><li>Ежедневно 9:00–21:00</li><li>2ГИС</li></ul></div>
+ </div>
+ <div class="copy"><span>© 2026 Bloom Room</span><span>Сайт-концепт. Фото, цены и контакты — примерные.</span></div>
+</div></footer>
+
+<div class="ov" onclick="toggleCart(0)"></div>
+<aside class="drawer">
+ <div class="dh"><h3>Корзина</h3><button class="x" onclick="toggleCart(0)">×</button></div>
+ <div class="items" id="items"></div>
+ <form class="order" id="order" onsubmit="return sendOrder(event)">
+  <div class="total"><span>Итого</span><span id="sum">0 ₸</span></div>
+  <input required name="name" placeholder="Ваше имя">
+  <input required name="phone" placeholder="Телефон" type="tel">
+  <input name="addr" placeholder="Адрес доставки или «самовывоз»">
+  <input name="time" placeholder="Дата и время">
+  <textarea name="card" rows="2" placeholder="Текст открытки (необязательно)"></textarea>
+  <button class="btn" style="justify-content:center">Оформить в WhatsApp</button>
+ </form>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== Каталог: в рабочей версии подтягивается из Google-таблицы владельца =====
+const PHONE='77000000000';
+const P={blush:['#f4c7c3','#e9a6a6','#fbe3dc','#d98c8f'],white:['#fffaf3','#f3ebe0','#fdf6ec','#e8dccb'],peony:['#e88aa2','#f2b5c4','#d4607e','#f7d3dc'],sun:['#f6c453','#f9dc8c','#ef9f3c','#fff1c9'],lilac:['#b9a3d6','#d8c8ec','#9a82c2','#efe6f7'],red:['#b8323f','#d4505a','#8f1f2c','#e97a80']};
+const BG={blush:'#f6ebe5',white:'#eef0ea',peony:'#f7e8ea',sun:'#f7efdf',lilac:'#efebf4',red:'#f4e6e2'};
+const ITEMS=[
+ {id:1,n:'Утро в Провансе',c:'пионовидные розы, эвкалипт, маттиола',p:18900,pal:'blush',t:['Нежные','Хиты'],b:'Хит'},
+ {id:2,n:'Белый шёлк',c:'кустовые розы, эустома, гипсофила',p:15500,pal:'white',t:['Нежные']},
+ {id:3,n:'Пионы',c:'15 пионов в крафт-упаковке',p:32000,pal:'peony',t:['Хиты','Премиум'],b:'Сезон'},
+ {id:4,n:'Солнечный',c:'подсолнухи, хризантемы, ромашки',p:12900,pal:'sun',t:['Яркие']},
+ {id:5,n:'Лавандовое поле',c:'эустома, лимониум, сирень',p:21500,pal:'lilac',t:['Нежные','Премиум']},
+ {id:6,n:'Признание',c:'25 красных роз 60 см',p:27000,pal:'red',t:['Хиты','Яркие'],b:'Хит'},
+ {id:7,n:'Мини-комплимент',c:'5 роз и зелень, маленький формат',p:7900,pal:'blush',t:['До 10 000']},
+ {id:8,n:'Облако',c:'гортензия, розы, гипсофила',p:24500,pal:'white',t:['Премиум']}
+];
+// иллюстрация букета (на рабочем сайте здесь будут фото мастерской)
+function bouquet(pal,seed=1,bg){const c=P[pal];let r=seed*9301%233280,rnd=()=>(r=(r*9301+49297)%233280)/233280;let s=`<svg viewBox="0 0 400 440" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="440" fill="${bg||BG[pal]}"/>`;
+ s+=`<ellipse cx="200" cy="418" rx="110" ry="10" fill="rgba(43,37,35,.08)"/>`;
+ for(let i=0;i<9;i++){const x=200+(rnd()-.5)*70;s+=`<path d="M${x} 420 Q${200+(rnd()-.5)*30} 330 ${120+rnd()*160} ${150+rnd()*60}" stroke="#7d9474" stroke-width="3" fill="none"/>`}
+ for(let i=0;i<10;i++){const x=95+rnd()*210,y=120+rnd()*120;s+=`<ellipse cx="${x}" cy="${y}" rx="${10+rnd()*8}" ry="${26+rnd()*10}" fill="${rnd()>.5?'#8fa58a':'#a9bba1'}" transform="rotate(${rnd()*180-90} ${x} ${y})"/>`}
+ const fl=[];for(let i=0;i<11;i++)fl.push([110+rnd()*180,95+rnd()*130,20+rnd()*22,c[i%4]]);fl.sort((a,b)=>a[1]-b[1]);
+ for(const[x,y,R,col]of fl){for(let k=0;k<6;k++){const a=k*60+rnd()*20;s+=`<ellipse cx="${x}" cy="${y-R*.45}" rx="${R*.55}" ry="${R*.62}" fill="${col}" opacity=".92" transform="rotate(${a} ${x} ${y})"/>`}s+=`<circle cx="${x}" cy="${y}" r="${R*.42}" fill="${col}" stroke="rgba(0,0,0,.06)"/><circle cx="${x}" cy="${y}" r="${R*.18}" fill="rgba(0,0,0,.08)"/>`}
+ s+=`<path d="M118 250 L200 430 L282 250 L250 262 L200 250 L150 262Z" fill="#d9c2a5"/><path d="M118 250 L200 430 L160 262Z" fill="#cdb393"/><path d="M178 330 h44 l-6 16 h-32z" fill="${c[2]}"/>`;
+ return s+'</svg>'}
+heroart.insertAdjacentHTML('afterbegin',bouquet('peony',7,'#efe3da'));
+let cart=JSON.parse(localStorage.getItem('br_cart')||'{}'),filter='Все';
+const fmt=n=>n.toLocaleString('ru-RU')+' ₸';
+function renderFilters(){const tags=['Все',...new Set(ITEMS.flatMap(i=>i.t))];filters.innerHTML=tags.map(t=>`<button class="${t===filter?'on':''}" onclick="filter='${t}';renderFilters();renderGrid()">${t}</button>`).join('')}
+function renderGrid(){grid.innerHTML=ITEMS.filter(i=>filter==='Все'||i.t.includes(filter)).map(i=>`<div class="card"><div class="pic">${bouquet(i.pal,i.id)}${i.b?`<span class="badge">${i.b}</span>`:''}</div><div class="body"><h3>${i.n}</h3><div class="comp">${i.c}</div><div class="row"><span class="price">${fmt(i.p)}</span><button class="add" onclick="add(${i.id})">В корзину</button></div></div></div>`).join('')}
+function save(){localStorage.setItem('br_cart',JSON.stringify(cart));renderCart()}
+function add(id){cart[id]=(cart[id]||0)+1;save();toast('Добавлено в корзину')}
+function q(id,d){cart[id]+=d;if(cart[id]<=0)delete cart[id];save()}
+function renderCart(){const ids=Object.keys(cart);cnt.textContent=ids.reduce((a,k)=>a+cart[k],0);let sum=0;
+ items.innerHTML=ids.length?ids.map(k=>{const i=ITEMS.find(x=>x.id==k);sum+=i.p*cart[k];return`<div class="it"><div class="mini">${bouquet(i.pal,i.id)}</div><div class="t"><b>${i.n}</b>${fmt(i.p)}</div><div class="q"><button onclick="q(${k},-1)">−</button>${cart[k]}<button onclick="q(${k},1)">+</button></div></div>`}).join(''):'<div class="empty">Корзина пуста</div>';
+ window.sumv=sum;document.getElementById('sum').textContent=fmt(sum);order.style.display=ids.length?'flex':'none'}
+function toggleCart(o){document.body.classList.toggle('open',!!o)}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1600)}
+function sendOrder(e){e.preventDefault();const f=new FormData(order);const lines=Object.keys(cart).map(k=>{const i=ITEMS.find(x=>x.id==k);return`• ${i.n} × ${cart[k]} — ${fmt(i.p*cart[k])}`});
+ const msg=`Заказ с сайта Bloom Room\n${lines.join('\n')}\nИтого: ${fmt(sumv)}\n\nИмя: ${f.get('name')}\nТелефон: ${f.get('phone')}\nАдрес: ${f.get('addr')||'-'}\nКогда: ${f.get('time')||'-'}\nОткрытка: ${f.get('card')||'-'}`;
+ window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg),'_blank');return false}
+renderFilters();renderGrid();renderCart();
+</script>
+</body>
+</html>
