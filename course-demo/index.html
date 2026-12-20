@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Демо интерактивного SCORM-курса на русском и казахском: клик по картинке, видео, перетаскивание, диалог с персонажем, очки, тест, сертификат со значком. Панель показывает, что получает LMS.">
 <title>Интерактивный курс для вашей компании: демо</title>
-<meta name="description" content="Демо интерактивного SCORM-курса: клик по картинке, видео, перетаскивание, сценарии, тест и сертификат. Панель показывает, что получает LMS.">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#0f2c45;--ink:#14212e;--mut:#5b6b7b;--acc:#f2a900;--bg:#f4f6f9;--card:#fff;--line:#e2e8ef;--ok:#2b8a5a}
@@ -117,6 +117,7 @@ window.API = {
         <li>Курс работает на компьютере и телефоне</li>
         <li>Ваши видео, озвучка, фото и тексты</li>
         <li>Итоговый тест и именной сертификат</li>
+        <li>Версия на казахском языке по кнопке</li>
         <li>Исходники: правки без пересборки с нуля</li>
       </ul>
     </div>
@@ -142,14 +143,16 @@ window.API = {
     ["video", "Видео", "С субтитрами, без перемотки вперёд"],
     ["order", "Расставь по порядку", "Инструкции и регламенты"],
     ["sort", "Перетащи в колонки", "Правила «можно / нельзя»"],
-    ["scenario", "Сценарий с выбором", "Решения и их последствия"],
+    ["scenario", "Диалог с персонажем", "Коллега просит о помощи — что выберете?"],
     ["process", "Пошаговый процесс", "Шаг открывается по кнопке"],
     ["cards", "Карточки", "Нажми и узнай"],
     ["check", "Самопроверка", "Вопрос с пояснением"],
     ["summary", "Итоги", "Главное одним экраном"],
     ["quiz", "Итоговый тест", "Балл уходит в LMS"],
-    ["certificate", "Сертификат", "Именной, в PDF"],
-    ["audio", "Озвучка", "Ваш диктор к любому слайду (в демо без звука)"]
+    ["certificate", "Сертификат и значок", "Именной, в PDF, с бронзой/серебром/золотом"],
+    ["points", "Очки ⭐", "За каждое задание, повтор — вполовину"],
+    ["lang", "Русский / Қазақша", "Одна кнопка — весь курс на втором языке"],
+    ["audio", "Озвучка", "Ваш диктор к любому слайду"]
   ];
   const NAMES = Object.fromEntries(TYPES.map(t => [t[0], t[1]]));
   const seen = new Set();
@@ -180,7 +183,7 @@ window.API = {
     const d = e.data || {};
     if (d.type !== "course-state" || !d.slide) return;
     const t = d.slide.type;
-    seen.add(t); drawTypes();
+    seen.add(t); if (d.pts > 0) seen.add("points"); if (d.lang && d.lang !== "ru") seen.add("lang"); drawTypes();
     $("fType").textContent = NAMES[t] || t;
     $("fText").textContent = d.slide.feature || "";
     flash($("fText").parentElement);

@@ -17,13 +17,16 @@
   <resources>
     <resource identifier="res1" type="webcontent" adlcp:scormtype="sco" href="index.html">
       <file href="course-data.js"/>
+      <file href="i18n.js"/>
       <file href="index.html"/>
-      <file href="media/hero.png"/>
+      <file href="media/erlan.svg"/>
+      <file href="media/hero.svg"/>
+      <file href="media/lifting.kk.vtt"/>
       <file href="media/lifting.mp4"/>
       <file href="media/lifting.vtt"/>
       <file href="media/logo.png"/>
       <file href="media/poster.jpg"/>
-      <file href="media/warehouse.png"/>
+      <file href="media/warehouse.svg"/>
       <file href="player.css"/>
       <file href="player.js"/>
       <file href="scorm.js"/>

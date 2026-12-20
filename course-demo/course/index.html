@@ -8,15 +8,16 @@
 </head>
 <body>
 <div class="app">
-  <header><button id="menuBtn" class="menu-btn" aria-label="Содержание курса" aria-expanded="false" aria-controls="menu">☰</button><img id="logo" alt="" hidden><span class="t" id="courseTitle"></span><span class="mode" id="mode"></span></header>
+  <header><button id="menuBtn" class="menu-btn" aria-label="Содержание курса" aria-expanded="false" aria-controls="menu">☰</button><img id="logo" alt="" hidden><span class="t" id="courseTitle"></span><span class="mode" id="mode"></span><span class="pts" id="pts" aria-live="polite">⭐ 0</span><button id="langBtn" class="lang" hidden>ҚАЗ</button></header>
   <div class="progress"><div id="bar"></div></div>
   <div class="body">
-    <aside id="menu" aria-label="Содержание"><b>Содержание</b><ol id="menuList"></ol></aside>
+    <aside id="menu" aria-label="Содержание"><b id="menuHead">Содержание</b><ol id="menuList"></ol></aside>
     <main id="screen" tabindex="-1" aria-live="polite"></main>
   </div>
   <nav><button id="prev">← Назад</button><span id="counter"></span><button id="next" class="primary">Далее →</button></nav>
 </div>
 <script src="course-data.js"></script>
+<script src="i18n.js"></script>
 <script src="scorm.js"></script>
 <script src="player.js"></script>
 </body>
