@@ -16,7 +16,7 @@ p,li{font-size:17px;line-height:1.55}
 .muted{color:var(--muted);font-size:15px}
 .s-title{min-height:100%;display:flex;flex-direction:column;justify-content:center}
 .s-title .sub{font-size:19px;color:var(--muted);max-width:640px}
-.s-title .hero{max-height:220px;width:auto;align-self:flex-start;margin-bottom:24px;border-radius:10px}
+.s-title .hero{width:100%;height:clamp(130px,25vh,240px);object-fit:cover;margin-bottom:24px;border-radius:12px}
 .split{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start}
 .split img,figure img{width:100%;border-radius:10px}
 figure figcaption{color:var(--muted);font-size:14px;margin-top:8px}
@@ -114,7 +114,7 @@ aside button:disabled{opacity:.45}
 .cert small{display:block;letter-spacing:.05em;color:var(--muted);font-size:14px}
 .cert h1{margin:10px 0 6px;color:var(--primary)}
 .cert h2{margin:6px 0 14px;color:var(--ink)}
-@media print{body{background:#fff;padding:0;display:block}header,nav,.progress,aside,.cert-form{display:none!important}.app{box-shadow:none;height:auto;width:100%}main{padding:0;overflow:visible}.cert{margin:40px auto}}
+@media print{body{background:#fff;padding:0;display:block}header,nav,.progress,aside,.cert-form,.guide{display:none!important}.app{box-shadow:none;height:auto;width:100%}main{padding:0;overflow:visible}.cert{margin:40px auto}}
 
 /* Шапка: очки и язык */
 .pts{background:rgba(255,255,255,.14);border-radius:20px;padding:4px 12px;font-weight:600;font-size:13px;white-space:nowrap}
@@ -161,3 +161,13 @@ aside button:disabled{opacity:.45}
 .badge.b1{background:#f1f4f8;border-color:#b9c3d0}.badge.b0{background:#fbefe6;border-color:#d49a6a}
 .badge .medal{font-size:34px;line-height:1}.badge b{display:block;color:var(--ink)}.badge small{color:var(--muted);font-size:13px}
 .slide.anim .badge{animation:popin .6s .3s both}
+
+.guide{display:flex;gap:14px;align-items:flex-start;margin:0 0 18px;max-width:760px}
+.guide img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--accent);box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.guide .gb{position:relative;background:color-mix(in srgb,var(--accent) 12%,#fff);border:1px solid color-mix(in srgb,var(--accent) 45%,#fff);border-radius:14px;padding:10px 14px;font-size:15px}
+.guide .gb::before{content:"";position:absolute;left:-8px;top:20px;width:14px;height:14px;background:inherit;border-left:inherit;border-bottom:inherit;transform:rotate(45deg)}
+.guide .gb b{display:block;font-size:13px;color:var(--primary);margin-bottom:2px}
+.guide .gb p{margin:0}
+.t-title .guide{margin:20px 0 0}
+.slide.anim .guide{animation:rise .5s .15s both}
+.chat .who img{object-fit:cover;aspect-ratio:1;border-radius:50%;border:4px solid var(--accent)}

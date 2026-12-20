@@ -119,6 +119,16 @@
     }
   };
 
+  // Персонаж-проводник: C.guide = {image, name}, реплика — slide.say (quiz.say, certificate.say)
+  const guide = text => C.guide && text ? `<div class="guide"><img src="${esc(C.guide.image)}" alt=""><div class="gb"><b>${esc(C.guide.name || "")}</b>${md(text)}</div></div>` : "";
+  const sayOf = s => s.type === "quiz" ? (C.quiz && (st.quiz && st.quiz.passed ? C.quiz.sayPassed || C.quiz.say : C.quiz.say)) : s.type === "certificate" ? (C.certificate || BASE.certificate || {}).say : s.say;
+  function withGuide(html, s) {
+    const g = guide(sayOf(s)); if (!g) return html;
+    if (s.type === "title") return html + g;
+    if (s.type === "certificate") return g + html;
+    return /<\/h2>/.test(html) ? html.replace(/<\/h2>/, "</h2>" + g) : g + html;
+  }
+
   function save() {
     SCORM.setLocation(cur);
     SCORM.setState(st);
@@ -138,7 +148,7 @@
     cur = i;
     const s = slides[i];
     if (!st.seen.includes(i)) st.seen.push(i);
-    $("screen").innerHTML = `<section class="slide t-${esc(s.type)}${reduced || quiet ? "" : " anim"}">${R[s.type](s, i)}</section>` +
+    $("screen").innerHTML = `<section class="slide t-${esc(s.type)}${reduced || quiet ? "" : " anim"}">${withGuide(R[s.type](s, i), s)}</section>` +
       (s.audio ? `<div class="narration"><span>${U.narration}</span><audio id="aud" controls ${C.autoplayAudio ? "autoplay" : ""} src="${esc(s.audio)}"></audio>${s.requireAudio ? `<span class="hint">${U.listen}</span>` : ""}</div>` : "");
     $("counter").textContent = `${i + 1} / ${slides.length}`;
     $("bar").style.width = `${(i + 1) / slides.length * 100}%`;
