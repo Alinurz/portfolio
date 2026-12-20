@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Presentation",
+  "type": "object",
+  "required": ["slides"],
+  "properties": {
+    "theme": { "enum": ["light", "dark", "warm"] },
+    "slides": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "required": ["layout"],
+        "oneOf": [
+          { "properties": { "layout": { "const": "title" }, "title": { "type": "string", "maxLength": 60 }, "subtitle": { "type": "string", "maxLength": 90 } }, "required": ["title"] },
+          { "properties": { "layout": { "const": "bullets" }, "title": { "type": "string", "maxLength": 60 }, "items": { "type": "array", "minItems": 3, "maxItems": 4, "items": { "type": "string", "maxLength": 70 } } }, "required": ["title", "items"] },
+          { "properties": { "layout": { "const": "two-columns" }, "title": { "type": "string", "maxLength": 60 },
+              "left": { "$ref": "#/$defs/column" }, "right": { "$ref": "#/$defs/column" } }, "required": ["left", "right"] },
+          { "properties": { "layout": { "const": "big-number" }, "value": { "type": "string", "maxLength": 8 }, "caption": { "type": "string", "maxLength": 80 } }, "required": ["value", "caption"] },
+          { "properties": { "layout": { "const": "stats" }, "title": { "type": "string", "maxLength": 60 },
+              "items": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "object", "required": ["value", "label"], "properties": { "value": { "type": "string", "maxLength": 6 }, "label": { "type": "string", "maxLength": 30 } } } } }, "required": ["items"] },
+          { "properties": { "layout": { "const": "timeline" }, "title": { "type": "string", "maxLength": 60 }, "steps": { "type": "array", "minItems": 3, "maxItems": 5, "items": { "type": "string", "maxLength": 40 } } }, "required": ["steps"] },
+          { "properties": { "layout": { "const": "quote" }, "text": { "type": "string", "maxLength": 160 }, "author": { "type": "string", "maxLength": 40 } }, "required": ["text"] },
+          { "properties": { "layout": { "const": "closing" }, "title": { "type": "string", "maxLength": 50 }, "cta": { "type": "string", "maxLength": 60 } }, "required": ["title"] }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "column": { "type": "object", "required": ["heading", "items"], "properties": { "heading": { "type": "string", "maxLength": 30 }, "items": { "type": "array", "minItems": 2, "maxItems": 3, "items": { "type": "string", "maxLength": 60 } } } }
+  }
+}

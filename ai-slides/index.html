@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Slides: шаблоны слайдов для генерации нейросетью</title>
+<meta name="claude:search" content="Демо из восьми шаблонов слайдов на HTML и CSS, которые собираются из JSON, сгенерированного нейросетью. Можно переключать три темы, править JSON и перерисовывать слайды, валидатор показывает слишком длинный текст. Похоже на конструктор презентаций в духе Gamma или Tome.">
+<style>
+  :root{
+    --bg:#ffffff; --fg:#16181d; --muted:#5b6170; --accent:#2f5bea; --accent-soft:#e8eeff; --line:#e3e6ec;
+    --font:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+    --pad:6%; --h1:clamp(22px,4.6vw,52px); --h2:clamp(18px,3vw,34px); --body:clamp(12px,1.7vw,20px);
+  }
+  [data-theme="dark"]{ --bg:#111318; --fg:#f2f3f6; --muted:#a3a9b6; --accent:#7aa2ff; --accent-soft:#1c2436; --line:#262a33; }
+  [data-theme="warm"]{ --bg:#fbf7f2; --fg:#2b211a; --muted:#7a6a5d; --accent:#c4572e; --accent-soft:#f6e6dc; --line:#eadfd3; }
+
+  *{box-sizing:border-box;margin:0}
+  body{font-family:var(--font);background:#eef0f4;color:#16181d;padding:24px 16px 64px}
+  header.page{max-width:1100px;margin:0 auto 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+  header.page h1{font-size:22px}
+  header.page p{color:#5b6170;font-size:14px;max-width:640px;margin-top:4px}
+  .controls{display:flex;gap:8px;flex-wrap:wrap}
+  .controls button{border:1px solid #cfd4dd;background:#fff;border-radius:8px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+  .controls button[aria-pressed="true"]{background:#16181d;color:#fff;border-color:#16181d}
+
+  .deck{max-width:1100px;margin:0 auto;display:grid;gap:20px}
+  .slide-wrap{position:relative}
+  .slide-wrap .tag{position:absolute;top:-10px;left:12px;background:#16181d;color:#fff;font-size:11px;padding:3px 8px;border-radius:6px;z-index:2;font-family:ui-monospace,monospace}
+  .slide{aspect-ratio:16/9;background:var(--bg);color:var(--fg);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.08),0 8px 24px rgba(0,0,0,.06);
+         padding:var(--pad);display:flex;flex-direction:column;overflow:hidden;position:relative}
+  .slide h2{font-size:var(--h2);line-height:1.15;font-weight:700;letter-spacing:-.01em;margin-bottom:4%}
+  .slide p,.slide li{font-size:var(--body);line-height:1.45;color:var(--muted)}
+  .slide .num{position:absolute;right:var(--pad);bottom:5%;font-size:12px;color:var(--muted)}
+
+  /* title */
+  .l-title{justify-content:center;background:linear-gradient(135deg,var(--bg) 60%,var(--accent-soft))}
+  .l-title h1{font-size:var(--h1);line-height:1.08;font-weight:800;letter-spacing:-.02em;max-width:80%}
+  .l-title p{margin-top:3%;max-width:70%;font-size:calc(var(--body)*1.15)}
+  .l-title::before{content:"";width:64px;height:6px;border-radius:3px;background:var(--accent);margin-bottom:4%}
+
+  /* bullets */
+  .l-bullets ul{list-style:none;padding:0;display:grid;gap:clamp(10px,2vw,22px);flex:1;align-content:center}
+  .l-bullets li{display:flex;gap:16px;align-items:flex-start;color:var(--fg)}
+  .l-bullets li::before{content:"";flex:0 0 10px;height:10px;border-radius:50%;background:var(--accent);margin-top:.5em}
+
+  /* two columns */
+  .l-two-columns .cols{display:grid;grid-template-columns:1fr 1fr;gap:5%;flex:1}
+  .l-two-columns .col{border-radius:10px;padding:6%;background:var(--accent-soft)}
+  .l-two-columns .col:first-child{background:transparent;border:1px solid var(--line)}
+  .l-two-columns h3{font-size:calc(var(--body)*1.2);margin-bottom:6%;color:var(--fg)}
+  .l-two-columns ul{padding-left:1.1em;display:grid;gap:8px}
+
+  /* big number */
+  .l-big-number{justify-content:center;align-items:flex-start}
+  .l-big-number .value{font-size:clamp(48px,12vw,150px);font-weight:800;color:var(--accent);line-height:1;letter-spacing:-.03em}
+  .l-big-number p{margin-top:3%;max-width:65%;font-size:calc(var(--body)*1.2);color:var(--fg)}
+
+  /* stats */
+  .l-stats .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;flex:1;align-items:center}
+  .l-stats .stat{border-top:3px solid var(--accent);padding-top:8%}
+  .l-stats .stat b{display:block;font-size:clamp(28px,5.5vw,64px);color:var(--fg);line-height:1}
+  .l-stats .stat span{display:block;margin-top:8%;font-size:var(--body);color:var(--muted)}
+
+  /* timeline */
+  .l-timeline ol{list-style:none;padding:0;display:flex;flex:1;align-items:flex-start;position:relative;counter-reset:s;margin-top:6%}
+  .l-timeline ol::before{content:"";position:absolute;left:5%;right:5%;top:20px;height:2px;background:var(--line)}
+  .l-timeline li{flex:1;position:relative;text-align:center;counter-increment:s;color:var(--fg);padding:64px 6px 0}
+  .l-timeline li::before{content:counter(s);position:absolute;top:0;left:50%;transform:translateX(-50%);width:40px;height:40px;border-radius:50%;
+       background:var(--accent);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:16px}
+
+  /* quote */
+  .l-quote{justify-content:center;padding-left:12%}
+  .l-quote blockquote{font-size:clamp(18px,3.2vw,38px);line-height:1.3;font-weight:600;color:var(--fg);position:relative;max-width:85%}
+  .l-quote blockquote::before{content:"“";position:absolute;left:-.6em;top:-.35em;font-size:2.4em;color:var(--accent);line-height:1}
+  .l-quote cite{display:block;margin-top:4%;font-style:normal;color:var(--muted);font-size:var(--body)}
+
+  /* closing */
+  .l-closing{justify-content:center;align-items:center;text-align:center;background:var(--accent);color:#fff}
+  .l-closing h1{font-size:var(--h1);font-weight:800;letter-spacing:-.02em}
+  .l-closing p{color:rgba(255,255,255,.85);margin-top:3%;font-size:calc(var(--body)*1.15)}
+  .l-closing .num{color:rgba(255,255,255,.7)}
+
+  .warn{max-width:1100px;margin:0 auto 16px;background:#fff4e5;border:1px solid #f3c98b;border-radius:8px;padding:10px 14px;font-size:13px;color:#7a4a00;display:none}
+  details.json{max-width:1100px;margin:28px auto 0;background:#fff;border-radius:10px;padding:14px 16px}
+  details.json summary{cursor:pointer;font-weight:600}
+  textarea{width:100%;min-height:260px;margin-top:10px;font:13px/1.5 ui-monospace,monospace;border:1px solid #cfd4dd;border-radius:8px;padding:10px}
+  .row{display:flex;gap:8px;margin-top:8px}
+  .row button{border:0;background:#2f5bea;color:#fff;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}
+  @media (max-width:640px){.l-stats .grid{grid-template-columns:1fr}.l-two-columns .cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="page">
+  <div>
+    <h1>AI Slides: 8 макетов для генерации презентаций нейросетью</h1>
+    <p>Нейросеть возвращает только JSON по схеме (тип макета + короткие поля), а вёрстку, отступы и иерархию задают шаблоны. Валидатор ниже ловит слишком длинный текст до показа пользователю.</p>
+  </div>
+  <div class="controls" role="group" aria-label="Тема">
+    <button data-t="light" aria-pressed="false">Light</button>
+    <button data-t="dark" aria-pressed="false">Dark</button>
+    <button data-t="warm" aria-pressed="true">Warm</button>
+  </div>
+</header>
+
+<div class="warn" id="warn"></div>
+<main class="deck" id="deck"></main>
+
+<details class="json">
+  <summary>JSON, который вернула модель (можно отредактировать и перерисовать)</summary>
+  <textarea id="src" spellcheck="false"></textarea>
+  <div class="row"><button id="render">Перерисовать</button></div>
+</details>
+
+<script>
+const SAMPLE = {
+  theme: "warm",
+  slides: [
+    {layout:"title", title:"Онлайн-заказы для кофейни", subtitle:"Как увеличить выручку без новых бариста"},
+    {layout:"big-number", value:"4 мин", caption:"Столько гость ждёт в очереди в час пик, и часть гостей уходит, не купив"},
+    {layout:"bullets", title:"Почему теряем выручку в обед", items:["Очередь отпугивает гостей с коротким перерывом","Бариста отвлекается на кассу и ошибается","Нет данных, чтобы вернуть гостя повторно"]},
+    {layout:"two-columns", title:"Что меняется", left:{heading:"Сейчас", items:["Очередь в обед","Ошибки в заказах","Нет базы гостей"]}, right:{heading:"С онлайн-заказом", items:["Заказ готов к приходу","Заказ виден на экране","База и повторные продажи"]}},
+    {layout:"stats", title:"Цели на первые 3 месяца", items:[{value:"−50%",label:"цель: время ожидания"},{value:"+10%",label:"цель: средний чек"},{value:"30%",label:"цель: повторные заказы"}]},
+    {layout:"timeline", title:"План запуска", steps:["Выбор сервиса","Меню и фото","Обучение команды","Запуск и промо"]},
+    {layout:"quote", text:"Один слайд — одна мысль. Если пунктов больше четырёх, это уже два слайда.", author:"Правило из системного промпта"},
+    {layout:"closing", title:"Запускаем за 2 недели", cta:"Следующий шаг: выбрать сервис"}
+  ]
+};
+
+const LIMITS = {
+  title:{title:60,subtitle:90}, bullets:{title:60,item:70,min:3,max:4}, "two-columns":{title:60,item:60},
+  "big-number":{value:8,caption:80}, stats:{title:60,value:6,label:30}, timeline:{title:60,step:40,min:3,max:5},
+  quote:{text:160,author:40}, closing:{title:50,cta:60}
+};
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const h2 = s => s.title ? `<h2>${esc(s.title)}</h2>` : "";
+
+const RENDER = {
+  "title": s => `<h1>${esc(s.title)}</h1>${s.subtitle?`<p>${esc(s.subtitle)}</p>`:""}`,
+  "bullets": s => `${h2(s)}<ul>${s.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`,
+  "two-columns": s => `${h2(s)}<div class="cols">${[s.left,s.right].map(c=>`<div class="col"><h3>${esc(c.heading)}</h3><ul>${c.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>`).join("")}</div>`,
+  "big-number": s => `<div class="value">${esc(s.value)}</div><p>${esc(s.caption)}</p>`,
+  "stats": s => `${h2(s)}<div class="grid">${s.items.map(i=>`<div class="stat"><b>${esc(i.value)}</b><span>${esc(i.label)}</span></div>`).join("")}</div>`,
+  "timeline": s => `${h2(s)}<ol>${s.steps.map(i=>`<li>${esc(i)}</li>`).join("")}</ol>`,
+  "quote": s => `<blockquote>${esc(s.text)}</blockquote>${s.author?`<cite>${esc(s.author)}</cite>`:""}`,
+  "closing": s => `<h1>${esc(s.title)}</h1>${s.cta?`<p>${esc(s.cta)}</p>`:""}`
+};
+
+function validate(deck){
+  const w = []; let prev = null, run = 0;
+  deck.slides.forEach((s,i)=>{
+    const n = i+1, L = LIMITS[s.layout];
+    if(!L){ w.push(`Слайд ${n}: неизвестный макет «${s.layout}»`); return; }
+    const chk = (v,max,name)=>{ if(v && v.length>max) w.push(`Слайд ${n}: ${name} длиннее ${max} симв. (${v.length})`); };
+    for(const k of ["title","subtitle","value","caption","text","author","cta"]) if(L[k]) chk(s[k],L[k],k);
+    if(s.layout==="bullets"){ if(s.items.length<L.min||s.items.length>L.max) w.push(`Слайд ${n}: нужно ${L.min}–${L.max} пункта`); s.items.forEach(t=>chk(t,L.item,"пункт")); }
+    if(s.layout==="timeline"){ if(s.steps.length<L.min||s.steps.length>L.max) w.push(`Слайд ${n}: нужно ${L.min}–${L.max} шагов`); s.steps.forEach(t=>chk(t,L.step,"шаг")); }
+    if(s.layout==="stats") s.items.forEach(t=>{chk(t.value,L.value,"значение");chk(t.label,L.label,"подпись");});
+    if(s.layout==="two-columns") [s.left,s.right].forEach(c=>c.items.forEach(t=>chk(t,L.item,"пункт колонки")));
+    run = (s.layout==="bullets" && prev==="bullets") ? run+1 : (s.layout==="bullets"?1:0);
+    if(run>2) w.push(`Слайд ${n}: больше двух «bullets» подряд, нужен визуальный акцент`);
+    prev = s.layout;
+  });
+  return w;
+}
+
+function render(deck){
+  const root = document.getElementById("deck");
+  root.innerHTML = deck.slides.map((s,i)=> RENDER[s.layout] ?
+    `<div class="slide-wrap"><span class="tag">${esc(s.layout)}</span><section class="slide l-${esc(s.layout)}">${RENDER[s.layout](s)}<span class="num">${i+1} / ${deck.slides.length}</span></section></div>` : "").join("");
+  const w = validate(deck), box = document.getElementById("warn");
+  box.style.display = w.length ? "block" : "none";
+  box.innerHTML = w.length ? "<b>Валидатор:</b><br>"+w.map(esc).join("<br>") : "";
+  setTheme(deck.theme || "light");
+}
+
+function setTheme(t){
+  document.documentElement.dataset.theme = t;
+  document.querySelectorAll(".controls button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.t===t));
+}
+document.querySelectorAll(".controls button").forEach(b=>b.onclick=()=>setTheme(b.dataset.t));
+
+const src = document.getElementById("src");
+src.value = JSON.stringify(SAMPLE,null,2);
+document.getElementById("render").onclick = ()=>{
+  try{ render(JSON.parse(src.value)); }catch(e){ const box=document.getElementById("warn"); box.style.display="block"; box.textContent="Ошибка JSON: "+e.message; }
+};
+render(SAMPLE);
+</script>
+</body>
+</html>

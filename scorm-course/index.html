@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Основы информационной безопасности</title>
+<meta name="claude:search" content="Демо электронного курса в формате SCORM 1.2 на HTML и JavaScript. Четыре экрана с интерактивными карточками и итоговым тестом из трёх вопросов, результат и прогресс передаются в LMS. Похоже на курс из Articulate или iSpring.">
+<link rel="stylesheet" href="course.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <span class="brand">Курс: Основы информационной безопасности</span>
+    <span id="mode" class="mode"></span>
+  </header>
+  <div class="progress"><div id="bar"></div></div>
+  <main id="screen" aria-live="polite"></main>
+  <nav>
+    <button id="prev">← Назад</button>
+    <span id="counter"></span>
+    <button id="next" class="primary">Далее →</button>
+  </nav>
+</div>
+<script src="scorm.js"></script>
+<script src="course.js"></script>
+</body>
+</html>
