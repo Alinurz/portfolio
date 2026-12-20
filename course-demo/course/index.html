@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Охрана труда на складе · Steppe Logistics</title>
+<link rel="stylesheet" href="player.css">
+</head>
+<body>
+<div class="app">
+  <header><button id="menuBtn" class="menu-btn" aria-label="Содержание курса" aria-expanded="false" aria-controls="menu">☰</button><img id="logo" alt="" hidden><span class="t" id="courseTitle"></span><span class="mode" id="mode"></span></header>
+  <div class="progress"><div id="bar"></div></div>
+  <div class="body">
+    <aside id="menu" aria-label="Содержание"><b>Содержание</b><ol id="menuList"></ol></aside>
+    <main id="screen" tabindex="-1" aria-live="polite"></main>
+  </div>
+  <nav><button id="prev">← Назад</button><span id="counter"></span><button id="next" class="primary">Далее →</button></nav>
+</div>
+<script src="course-data.js"></script>
+<script src="scorm.js"></script>
+<script src="player.js"></script>
+</body>
+</html>
