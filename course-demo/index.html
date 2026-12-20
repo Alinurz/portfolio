@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Безопасная работа в офисе (демо)</title>
+<link rel="stylesheet" href="player.css">
+</head>
+<body>
+<div class="app">
+  <header><img id="logo" alt="" hidden><span class="t" id="courseTitle"></span><span class="mode" id="mode"></span></header>
+  <div class="progress"><div id="bar"></div></div>
+  <main id="screen" tabindex="-1" aria-live="polite"></main>
+  <nav><button id="prev">← Назад</button><span id="counter"></span><button id="next" class="primary">Далее →</button></nav>
+</div>
+<script src="course-data.js"></script>
+<script src="scorm.js"></script>
+<script src="player.js"></script>
+</body>
+</html>
