@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сценарии Reels: прокат автомобилей</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1115;--card:#171a21;--ink:#f3f4f6;--mut:#9aa1ad;--acc:#ffcc00;--hook:#ff5a5f;--main:#4cc9f0;--cta:#7ae582;--line:#262a33}
+*{box-sizing:border-box;margin:0;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;padding:32px 16px 64px}
+header{max-width:1180px;margin:0 auto 28px}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.08;font-weight:800}
+header p{color:var(--mut);max-width:720px;margin-top:10px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:14px;color:var(--mut)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.sc .type{font-size:13px;color:var(--acc);font-weight:600}
+.sc h2{font-size:22px;line-height:1.2}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--line)}
+.bar span{display:block;height:100%}
+.time{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:-8px}
+.beat{border-left:3px solid var(--c);padding:4px 0 4px 12px}
+.beat b{display:block;font-size:13px;color:var(--c)}
+.beat .shot{font-size:14px;color:var(--mut)}
+.beat .say{font-size:15px;margin-top:4px}
+.cap{margin-top:auto;background:#0b0d11;border-radius:10px;padding:12px;font-size:14px;color:var(--mut)}
+.cap b{color:var(--ink)}
+footer{max-width:1180px;margin:28px auto 0;color:var(--mut);font-size:14px}
+@media(prefers-color-scheme:light){:root{--bg:#f5f5f2;--card:#fff;--ink:#14161a;--mut:#5d6470;--line:#e4e4df;--acc:#a86b00;--hook:#d93a40;--main:#0f8fb8;--cta:#2f9e44}.cap{background:#f0f0ec}}
+:root[data-theme=dark]{--bg:#0f1115;--card:#171a21;--ink:#f3f4f6;--mut:#9aa1ad;--line:#262a33;--acc:#ffcc00;--hook:#ff5a5f;--main:#4cc9f0;--cta:#7ae582}
+</style>
+</head>
+<body>
+<header>
+  <h1>Сценарии Reels для проката автомобилей</h1>
+  <p>Три формата, которые закрывают разные задачи: экспертный ролик собирает сохранения, продающий даёт заявки, ролик о подготовке машины снимает страх «подсунут плохую машину». Каждый сценарий: хук на 2–3 секунды, раскадровка с текстом и голосом, призыв и подпись к посту.</p>
+  <div class="legend"><span><i style="background:var(--hook)"></i>Хук</span><span><i style="background:var(--main)"></i>Основная часть</span><span><i style="background:var(--cta)"></i>Призыв</span></div>
+</header>
+<main class="grid" id="grid"></main>
+<footer>Пример для портфолио. Компания вымышленная, цены даны заглушками и заменяются данными заказчика.</footer>
+<script>
+{
+const S=[
+ {type:"Экспертный · цель: сохранения",title:"3 вещи, которые нужно проверить до того, как взять машину",len:30,
+  beats:[
+   {k:"hook",t:3,shot:"Ключи от машины крупным планом",say:"Берёшь машину в аренду? Проверь эти 3 вещи, иначе заплатишь за чужие царапины."},
+   {k:"main",t:22,shot:"Менеджер обходит машину с телефоном → договор → датчик топлива",say:"1. Фото и видео машины при вас, копия в WhatsApp. 2. Что входит в страховку. 3. Уровень топлива: сколько при выдаче, столько при возврате."},
+   {k:"cta",t:5,shot:"Менеджер в кадре",say:"Сохрани, чтобы не забыть. Нужна машина без сюрпризов — пиши в директ."}],
+  cap:"Чек-лист на 30 секунд, который экономит деньги. Сохраняй 📌"},
+ {type:"Продающий · цель: заявки",title:"Такси за город или машина на выходные?",len:28,
+  beats:[
+   {k:"hook",t:3,shot:"Человек с чемоданом на обочине смотрит на цену такси",say:"Такси на выходные за город — или машина на 2 дня?"},
+   {k:"main",t:19,shot:"Сплит-экран с двумя суммами → семья садится в машину → дорога к озеру",say:"Своя машина на выходные: едете когда хотите, останавливаетесь где хотите, багаж не проблема."},
+   {k:"cta",t:6,shot:"Текст на экране",say:"Посчитаем ваш маршрут за 5 минут — напишите «выходные» в директ."}],
+  cap:"Считали, сколько стоит поездка на такси? Мы посчитали за вас 👇"},
+ {type:"Доверие · цель: снять страх",title:"Что происходит с машиной за час до выдачи",len:30,
+  beats:[
+   {k:"hook",t:3,shot:"Быстрая склейка: мойка, пылесос, шины",say:"Что происходит с машиной за час до того, как вы её получите."},
+   {k:"main",t:22,shot:"5 кадров по 2–3 сек с подписями",say:"Мойка снаружи и внутри → давление в шинах → масло и жидкости → фотоотчёт вам → полный бак. Мы не выдаём машину, в которой не поехали бы сами."},
+   {k:"cta",t:5,shot:"Машина у офиса",say:"Забронировать на нужную дату — ссылка в профиле."}],
+  cap:"Чистая, заправленная, проверенная. Иначе не выдаём ✅"}
+];
+const C={hook:"var(--hook)",main:"var(--main)",cta:"var(--cta)"},N={hook:"Хук",main:"Основная часть",cta:"Призыв"};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let at=0;
+document.getElementById("grid").innerHTML=S.map(s=>{at=0;return `<article class="sc">
+ <div class="type">${esc(s.type)}</div><h2>${esc(s.title)}</h2>
+ <div class="bar">${s.beats.map(b=>`<span style="width:${b.t/s.len*100}%;background:${C[b.k]}"></span>`).join("")}</div>
+ <div class="time"><span>0 сек</span><span>${s.len} сек</span></div>
+ ${s.beats.map(b=>{const a=at;at+=b.t;return `<div class="beat" style="--c:${C[b.k]}"><b>${N[b.k]} · ${a}–${at} сек</b><div class="shot">🎬 ${esc(b.shot)}</div><div class="say">${esc(b.say)}</div></div>`}).join("")}
+ <div class="cap"><b>Подпись:</b> ${esc(s.cap)}</div></article>`}).join("");
+}
+</script>
+</body>
+</html>
