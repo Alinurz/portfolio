@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Модуль 60: кухни на заказ в Алматы</title>
+<meta name="description" content="Кухни на заказ с расчётом на сайте: задайте размеры и материалы, получите план и смету.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Модуль 60: кухни на заказ в Алматы">
+<meta property="og:description" content="Кухни на заказ с расчётом на сайте: задайте размеры и материалы, получите план и смету.">
+<meta property="og:image" content="https://alinurz.github.io/portfolio/kuhni/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#">Модуль 60</a>
+  <nav>
+    <a href="#raschet">Расчёт</a>
+    <a href="#raboty">Кухни</a>
+    <a href="#materialy">Материалы</a>
+    <a href="#zakaz">Как заказать</a>
+  </nav>
+  <a class="tel" href="#zamer">Вызвать замерщика</a>
+</header>
+
+<main>
+<section class="intro">
+  <h1>Кухни на заказ в&nbsp;Алматы</h1>
+  <div>
+    <p>Задайте размеры и материалы. Сайт сразу начертит план и посчитает смету по строкам, а после замера мы закрепим её в договоре.</p>
+    <a class="btn" href="#raschet">Рассчитать кухню</a>
+  </div>
+</section>
+<img class="wide" src="img/hero.webp" width="2000" height="1333" alt="Кухня с островом, серо-зелёные фасады и тёмная каменная столешница" fetchpriority="high">
+
+<section id="raschet" class="calc">
+  <h2>Расчёт кухни</h2>
+  <form id="calc" class="calc-form">
+    <fieldset>
+      <legend>Планировка</legend>
+      <div class="seg" data-name="layout"></div>
+    </fieldset>
+    <fieldset id="sizes">
+      <legend>Размеры по стенам</legend>
+    </fieldset>
+    <fieldset>
+      <legend>Фасады</legend>
+      <div class="swatches" data-name="front"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Столешница</legend>
+      <div class="seg" data-name="top"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Верхние шкафы</legend>
+      <div class="seg" data-name="upper"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Встроить технику</legend>
+      <div class="checks" id="tech"></div>
+    </fieldset>
+  </form>
+  <aside class="result">
+    <svg id="plan" role="img" aria-label="План кухни, вид сверху"></svg>
+    <table id="smeta"><tbody></tbody></table>
+    <p class="total"><span>Итого</span><output id="total" aria-live="polite"></output></p>
+    <a class="btn full" href="#zamer">Отправить расчёт замерщику</a>
+    <p class="note">Цена предварительная. После замера она может измениться, если стены неровные или нужны нестандартные модули.</p>
+  </aside>
+</section>
+
+<section id="raboty" class="works">
+  <h2>Кухни, от которых можно оттолкнуться</h2>
+  <p class="sub">Нажмите «Взять за основу», и расчёт заполнится такими же материалами.</p>
+  <div class="work-list" id="works"></div>
+</section>
+
+<section id="materialy" class="mats">
+  <h2>Чем отличаются фасады</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th></th><th>ЛДСП</th><th>МДФ в плёнке</th><th>МДФ в эмали</th><th>Шпон</th></tr></thead>
+    <tbody>
+      <tr><th>Цена за метр</th><td>от 145 000 ₸</td><td>от 175 000 ₸</td><td>от 230 000 ₸</td><td>от 290 000 ₸</td></tr>
+      <tr><th>Вид</th><td>Ровный цвет или рисунок дерева</td><td>Матовая поверхность, есть фрезеровка</td><td>Любой цвет по RAL</td><td>Настоящий срез дерева</td></tr>
+      <tr><th>Влага и пар</th><td>Боится сколов на кромке</td><td>Хорошо, кроме зоны у духовки</td><td>Хорошо</td><td>Нужно вытирать сразу</td></tr>
+      <tr><th>Царапины</th><td>Мало заметны</td><td>Заметны на тёмном</td><td>Можно отполировать</td><td>Можно отреставрировать</td></tr>
+      <tr><th>Кому подойдёт</th><td>Квартира под сдачу, дача</td><td>Семейная кухня на каждый день</td><td>Нужен точный цвет</td><td>Кухня в гостиной, на виду</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="zakaz" class="order">
+  <img src="img/ceh.webp" width="1400" height="933" loading="lazy" alt="Мастер размечает деталь на верстаке">
+  <div>
+    <h2>Как проходит заказ</h2>
+    <dl>
+      <dt>Замер, 1 день</dt><dd>Замерщик проверяет стены, розетки и трубы, привозит образцы фасадов. Платить пока не нужно.</dd>
+      <dt>Проект и договор, 2–4 дня</dt><dd>Согласуем чертёж с размерами каждого ящика. Сумма в договоре больше не меняется. Предоплата 50%.</dd>
+      <dt>Производство, 21–30 дней</dt><dd>Присылаем фото из цеха, когда готовы корпуса и когда готовы фасады.</dd>
+      <dt>Монтаж, 1–2 дня</dt><dd>Собираем, врезаем мойку и технику, вывозим упаковку. Остаток платите после приёмки.</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="faq">
+  <h2>Что спрашивают до замера</h2>
+  <div>
+    <details open><summary>Ремонт ещё идёт. Когда звать замерщика?</summary><p>Предварительно, пока не выведены розетки и вода: подскажем высоты. Точный замер делаем после плитки и чистового пола.</p></details>
+    <details><summary>Техника куплена в другом месте, встроите?</summary><p>Да. Пришлите модели до запуска в производство, чтобы мы сделали проёмы по паспорту техники.</p></details>
+    <details><summary>Можно ли заказать без верхних шкафов?</summary><p>Можно. Выберите «Без верхних» в расчёте, и смета пересчитается.</p></details>
+    <details><summary>Есть ли рассрочка?</summary><p>Да, через банк. Условия зависят от суммы, их покажет менеджер до подписания договора.</p></details>
+  </div>
+</section>
+
+<section id="zamer" class="lead">
+  <div>
+    <h2>Вызвать замерщика</h2>
+    <p>Перезвоним в рабочее время и согласуем день. Расчёт с этой страницы приложим к заявке.</p>
+    <p class="mini" id="mini"></p>
+  </div>
+  <form id="lead" novalidate>
+    <label>Имя<input name="name" autocomplete="name" required></label>
+    <label>Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 700 000 00 00" required></label>
+    <label>Район или ЖК<input name="place" autocomplete="off"></label>
+    <button class="btn full">Отправить заявку</button>
+  </form>
+</section>
+</main>
+
+<footer>
+  <span>Модуль 60, кухни на заказ</span>
+  <span>Концепт сайта, бренд и цены придуманы. Автор сайта: <a href="../">Алинур Алмаз</a>. Фото: Pexels</span>
+</footer>
+
+<a class="bar" id="bar" href="#plan" hidden><span>Итого</span><b></b><span>Смета</span></a>
+
+<dialog id="sent">
+  <h2>Заявка готова</h2>
+  <p>На рабочем сайте такое сообщение сразу придёт владельцу в WhatsApp. Здесь пример, поэтому оно никуда не отправлено.</p>
+  <pre id="msg"></pre>
+  <form method="dialog"><button class="btn">Понятно</button></form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>

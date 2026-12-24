@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TOQYMA: одежда на каждый день</title>
+<meta name="description" content="Интернет-магазин одежды: каталог с фильтрами, подбор размера, корзина и оформление заказа.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="TOQYMA: одежда на каждый день">
+<meta property="og:description" content="Интернет-магазин одежды: каталог с фильтрами, подбор размера, корзина и оформление заказа.">
+<meta property="og:image" content="https://alinurz.github.io/portfolio/toqyma/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Разделы">
+    <a href="#/katalog/women">Женское</a>
+    <a href="#/katalog/men">Мужское</a>
+    <a href="#/katalog/sale">Скидки</a>
+  </nav>
+  <a class="logo" href="#/">TOQYMA</a>
+  <div class="tools">
+    <a href="#/katalog/fav">Избранное <span id="favN"></span></a>
+    <button type="button" id="openCart">Корзина <span id="cartN"></span></button>
+  </div>
+</header>
+<main id="app" tabindex="-1"></main>
+<footer>
+  <div><b>Доставка</b><p>По Алматы курьером 1 500 ₸, по Казахстану от 2 000 ₸. От 60 000 ₸ бесплатно.</p></div>
+  <div><b>Возврат</b><p>14 дней, если вещь не носили и сохранились бирки.</p></div>
+  <div><b>Оплата</b><p>Kaspi, банковская карта или наличные курьеру.</p></div>
+  <p class="made">Концепт магазина, бренд, вещи и цены придуманы. Автор сайта: <a href="../">Алинур Алмаз</a>. Фото: Pexels</p>
+</footer>
+<dialog id="cart" aria-label="Корзина"></dialog>
+<dialog id="modal"></dialog>
+<script src="products.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qaragai: дома в горном лесу</title>
+<meta name="description" content="Три дома в горном лесу под Алматы. Свободные даты, цена и бронирование на сайте.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Qaragai: дома в горном лесу">
+<meta property="og:description" content="Три дома в горном лесу под Алматы. Свободные даты, цена и бронирование на сайте.">
+<meta property="og:image" content="https://alinurz.github.io/portfolio/qaragai/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section class="hero">
+  <img src="img/hero.webp" width="2200" height="1467" alt="" fetchpriority="high">
+  <header>
+    <a class="logo" href="#">Qaragai</a>
+    <nav><a href="#doma" data-t="navHouses"></a><a href="#ryadom" data-t="navNear"></a><a href="#doroga" data-t="navRoad"></a></nav>
+    <button type="button" id="lang"></button>
+  </header>
+  <div class="hero-t">
+    <h1 data-t="h1"></h1>
+    <p data-t="lead"></p>
+  </div>
+</section>
+
+<main>
+<section id="bron" class="book">
+  <div class="book-l">
+    <h2 data-t="bookH"></h2>
+    <div class="pick" id="pick" role="radiogroup"></div>
+    <div class="cal-h"><button type="button" id="prev">←</button><button type="button" id="next">→</button></div>
+    <div class="cals" id="cals"></div>
+    <p class="legend"><span class="k free"></span><span data-t="lgFree"></span><span class="k busy"></span><span data-t="lgBusy"></span></p>
+  </div>
+  <form class="bill" id="bill" novalidate>
+    <p class="dates" id="dates" aria-live="polite"></p>
+    <div class="guests"><span data-t="guests"></span><span class="step"><button type="button" data-g="-1" aria-label="−1">−</button><output id="gn"></output><button type="button" data-g="1" aria-label="+1">+</button></span></div>
+    <div id="extras"></div>
+    <div id="rows"></div>
+    <label><span data-t="name"></span><input name="name" autocomplete="name"></label>
+    <label><span data-t="phone"></span><input name="phone" type="tel" autocomplete="tel" placeholder="+7 700 000 00 00"></label>
+    <button class="btn" data-t="send"></button>
+    <p class="small" data-t="prepay"></p>
+  </form>
+</section>
+
+<section id="doma" class="houses"></section>
+
+<section id="ryadom" class="near">
+  <h2 data-t="nearH"></h2>
+  <figure class="a"><img src="img/banya.webp" loading="lazy" width="1400" height="933" alt=""><figcaption data-t="n1"></figcaption></figure>
+  <figure class="b"><img src="img/les.webp" loading="lazy" width="1100" height="1954" alt=""><figcaption data-t="n2"></figcaption></figure>
+  <figure class="c"><img src="img/terrasa.webp" loading="lazy" width="1400" height="933" alt=""><figcaption data-t="n3"></figcaption></figure>
+</section>
+
+<section id="doroga" class="road">
+  <h2 data-t="roadH"></h2>
+  <dl id="road"></dl>
+</section>
+</main>
+
+<footer><span>Qaragai</span><span><span data-t="concept"></span> <a href="../" data-t="made"></a>. <span data-t="photo"></span>: Pexels</span></footer>
+<dialog id="dlg"><h2 data-t="okH"></h2><p data-t="okP"></p><pre id="msg"></pre><form method="dialog"><button class="btn" data-t="ok"></button></form></dialog>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
